@@ -2824,3 +2824,74 @@ button:hover::before,
         transition: none;
     }
 }
+/* =====================================
+   FUTURISTIC PROJECT SHOWCASE
+===================================== */
+
+.projects-grid {
+    perspective: 1200px;
+}
+
+.project-card {
+    transform-style: preserve-3d;
+    position: relative;
+    transition:
+        transform .45s ease,
+        box-shadow .45s ease,
+        border-color .45s ease;
+}
+
+.project-number {
+    display: inline-block;
+    font-family: "DM Mono", monospace;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #9eb8dc !important;
+    padding: 7px 12px;
+    border: 1px solid rgba(160,190,235,.25);
+    border-radius: 7px;
+    background: rgba(110,145,195,.08);
+    box-shadow: 0 0 18px rgba(100,150,220,.08);
+}
+
+.project-card h3 {
+    font-size: clamp(20px, 2vw, 26px);
+    letter-spacing: -.5px;
+    transition: text-shadow .3s ease;
+}
+
+.project-card:hover h3 {
+    text-shadow: 0 0 20px rgba(190,215,250,.25);
+}
+
+.project-card:hover {
+    transform: perspective(1000px) rotateX(3deg) translateY(-10px);
+    box-shadow:
+        0 30px 55px rgba(0,0,0,.45),
+        0 0 30px rgba(120,160,220,.12);
+}
+
+.project-toggle {
+    color: #dce8fa !important;
+    border-top: 1px solid rgba(180,205,240,.15);
+    transition: color .3s ease;
+}
+
+.project-card:hover .project-toggle {
+    color: white !important;
+}
+
+.project-details {
+    border-top: 1px solid rgba(180,205,240,.12);
+    padding-top: 15px;
+}
+
+.project-card .skill-tags span {
+    font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card {
+        transition: none;
+    }
+}
