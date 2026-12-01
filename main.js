@@ -98,78 +98,43 @@ if (
 }
 
 
+
 /* ==========================================
-   FIXED ANIMATED STATISTICS COUNTERS
+   PROFESSIONAL STATISTICS COUNTERS
 ========================================== */
 
 function initialiseCounters() {
 
     const counters = document.querySelectorAll('.stat-number');
 
-    if (!counters.length) {
-        console.warn('Statistics counters not found.');
-        return;
-    }
-
     counters.forEach(counter => {
 
-        const target = parseInt(counter.getAttribute('data-count'), 10);
+        const target = Number(counter.dataset.count);
 
         if (!Number.isFinite(target)) return;
 
-        let started = false;
+        const duration = 1500;
+        const startTime = performance.now();
 
-        function startAnimation() {
+        function updateCounter(currentTime) {
 
-            if (started) return;
-            started = true;
+            const progress = Math.min(
+                (currentTime - startTime) / duration,
+                1
+            );
 
-            const duration = 1800;
-            const startTime = performance.now();
+            const eased = 1 - Math.pow(1 - progress, 3);
 
-            function update(currentTime) {
+            counter.textContent = Math.floor(target * eased);
 
-                const progress = Math.min(
-                    (currentTime - startTime) / duration,
-                    1
-                );
-
-                const eased = 1 - Math.pow(1 - progress, 3);
-
-                counter.textContent = Math.floor(target * eased);
-
-                if (progress < 1) {
-                    requestAnimationFrame(update);
-                } else {
-                    counter.textContent = target;
-                }
+            if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+            } else {
+                counter.textContent = target;
             }
-
-            requestAnimationFrame(update);
         }
 
-        if ('IntersectionObserver' in window) {
-
-            const observer = new IntersectionObserver((entries) => {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-                        startAnimation();
-                        observer.disconnect();
-                    }
-
-                });
-
-            }, {
-                threshold: 0.1
-            });
-
-            observer.observe(counter);
-
-        } else {
-            startAnimation();
-        }
+        requestAnimationFrame(updateCounter);
 
     });
 }
@@ -179,4 +144,3 @@ if (document.readyState === 'loading') {
 } else {
     initialiseCounters();
 }
-
