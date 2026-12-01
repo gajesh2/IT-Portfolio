@@ -98,63 +98,85 @@ if (
 }
 
 
-// ==========================================
-// ANIMATED STATISTICS COUNTERS
-// ==========================================
+/* ==========================================
+   FIXED ANIMATED STATISTICS COUNTERS
+========================================== */
 
-document.addEventListener('DOMContentLoaded', () => {
+function initialiseCounters() {
 
     const counters = document.querySelectorAll('.stat-number');
 
-    if (!counters.length) return;
-
-    function animateCounter(counter) {
-        const target = Number(counter.dataset.count);
-
-        if (!Number.isFinite(target)) return;
-
-        const duration = 1500;
-        const startTime = performance.now();
-
-        function updateCounter(currentTime) {
-            const progress = Math.min(
-                (currentTime - startTime) / duration,
-                1
-            );
-
-            const easedProgress = 1 - Math.pow(1 - progress, 3);
-            counter.textContent = Math.floor(target * easedProgress);
-
-            if (progress < 1) {
-                requestAnimationFrame(updateCounter);
-            } else {
-                counter.textContent = target;
-            }
-        }
-
-        requestAnimationFrame(updateCounter);
-    }
-
-    if (!('IntersectionObserver' in window)) {
-        counters.forEach(animateCounter);
+    if (!counters.length) {
+        console.warn('Statistics counters not found.');
         return;
     }
 
-    const counterObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                animateCounter(entry.target);
-                observer.unobserve(entry.target);
-            }
-        });
-    }, {
-        threshold: 0.5
-    });
-
     counters.forEach(counter => {
-        counterObserver.observe(counter);
+
+        const target = parseInt(counter.getAttribute('data-count'), 10);
+
+        if (!Number.isFinite(target)) return;
+
+        let started = false;
+
+        function startAnimation() {
+
+            if (started) return;
+            started = true;
+
+            const duration = 1800;
+            const startTime = performance.now();
+
+            function update(currentTime) {
+
+                const progress = Math.min(
+                    (currentTime - startTime) / duration,
+                    1
+                );
+
+                const eased = 1 - Math.pow(1 - progress, 3);
+
+                counter.textContent = Math.floor(target * eased);
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    counter.textContent = target;
+                }
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        if ('IntersectionObserver' in window) {
+
+            const observer = new IntersectionObserver((entries) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+                        startAnimation();
+                        observer.disconnect();
+                    }
+
+                });
+
+            }, {
+                threshold: 0.1
+            });
+
+            observer.observe(counter);
+
+        } else {
+            startAnimation();
+        }
+
     });
+}
 
-});
-
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialiseCounters);
+} else {
+    initialiseCounters();
+}
 
