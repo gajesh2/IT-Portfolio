@@ -3055,3 +3055,48 @@ footer,
 section {
     visibility: visible !important;
 }
+/* =====================================
+   FUTURISTIC SECTION DIVIDERS
+===================================== */
+
+section.wrap {
+    position: relative;
+}
+
+section.wrap:not(.hero)::before {
+    content: "";
+    position: absolute;
+    top: -35px;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(150,180,220,.35),
+        rgba(235,245,255,.8),
+        rgba(150,180,220,.35),
+        transparent
+    );
+    box-shadow: 0 0 12px rgba(150,190,245,.2);
+}
+
+section.wrap:not(.hero)::after {
+    content: "";
+    position: absolute;
+    top: -39px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #dce8f8;
+    box-shadow: 0 0 15px rgba(190,220,255,.7);
+    transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    section.wrap::before,
+    section.wrap::after {
+        animation: none;
+    }
+}
