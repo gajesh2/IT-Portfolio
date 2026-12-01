@@ -1774,3 +1774,74 @@ body {
     }
 }
 
+
+/* ==========================================
+   PREMIUM NAVIGATION INTERACTIONS
+========================================== */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    background: rgba(245, 246, 248, .82);
+    border-bottom: 1px solid rgba(40, 45, 55, .10);
+    transition: box-shadow .3s ease, background .3s ease;
+}
+
+/* Animated navigation underline */
+
+.topbar nav a {
+    position: relative;
+    text-decoration: none;
+    transition: color .25s ease;
+}
+
+.topbar nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    border-radius: 5px;
+    background: #555d68;
+    transition: width .3s ease;
+}
+
+.topbar nav a:hover::after,
+.topbar nav a:focus-visible::after {
+    width: 100%;
+}
+
+/* Resume link emphasis */
+
+.topbar nav a[href="resume.html"] {
+    padding: 9px 15px;
+    border: 1px solid rgba(50, 55, 65, .2);
+    border-radius: 25px;
+    background: rgba(255,255,255,.6);
+}
+
+.topbar nav a[href="resume.html"]::after {
+    display: none;
+}
+
+.topbar nav a[href="resume.html"]:hover {
+    background: #252a32;
+    color: white;
+}
+
+/* Mobile navigation safety */
+
+@media (max-width: 768px) {
+    .topbar nav a::after {
+        display: none;
+    }
+}
+
+
+
+
+
