@@ -1013,3 +1013,51 @@ body {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* ===== 3D MONOCHROME BACKGROUND EFFECT ===== */
+
+body {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.95), transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(210,215,222,0.65), transparent 40%),
+        linear-gradient(135deg, #eef0f3, #d9dde3, #f5f6f7);
+    background-attachment: fixed;
+    perspective: 1200px;
+}
+
+/* Soft floating depth */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 50% 50%, transparent 50%, rgba(80,90,105,0.08) 100%);
+}
+
+/* Animated floating light */
+body::after {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    top: 10%;
+    right: -150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(180,190,205,0.22), transparent 70%);
+    filter: blur(35px);
+    animation: backgroundFloat3D 12s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes backgroundFloat3D {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        transform: translate3d(-120px, 100px, 0) scale(1.3);
+    }
+}
