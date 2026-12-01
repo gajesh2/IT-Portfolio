@@ -1702,3 +1702,75 @@ button {
 }
 
 
+/* ==========================================
+   PREMIUM ANIMATED BACKGROUND
+========================================== */
+
+body {
+    background:
+        radial-gradient(
+            circle at 12% 15%,
+            rgba(255,255,255,.95),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 88% 35%,
+            rgba(190,195,205,.35),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 50% 85%,
+            rgba(210,214,220,.35),
+            transparent 38%
+        ),
+        linear-gradient(135deg, #eef0f3, #dfe2e7, #f4f5f7);
+    background-size: 160% 160%;
+    animation: backgroundFlow 18s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundFlow {
+    0% {
+        background-position: 0% 0%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 50% 100%;
+    }
+}
+
+/* Soft light effect behind the hero */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    top: 0;
+    right: 10%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255,255,255,.75),
+        rgba(190,195,205,.15) 55%,
+        transparent 72%
+    );
+    filter: blur(12px);
+    pointer-events: none;
+}
+
+/* Keep animation gentle for accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
+    }
+}
+
