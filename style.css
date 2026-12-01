@@ -1998,3 +1998,143 @@ body {
 
 
 
+/* ==========================================
+   DARK FUTURISTIC THEME — FOUNDATION
+========================================== */
+
+:root {
+    --bg: #07090e;
+    --surface: rgba(18, 22, 32, .88);
+    --surface-solid: #111620;
+    --surface-alt: #1b2230;
+
+    --text: #f2f5fa;
+    --muted: #9ba6b6;
+
+    --accent: #c5d0df;
+    --accent-light: #eef4ff;
+
+    --line: rgba(190, 205, 225, .16);
+
+    --glow: rgba(145, 180, 230, .25);
+}
+
+/* Main background */
+
+html {
+    background: #07090e;
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--text) !important;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 10%,
+            rgba(52, 75, 112, .28),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 85% 35%,
+            rgba(91, 105, 135, .16),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 50% 90%,
+            rgba(45, 60, 90, .18),
+            transparent 45%
+        ),
+        #07090e !important;
+
+    background-size: 200% 200%;
+    animation: darkAtmosphere 16s ease-in-out infinite alternate;
+}
+
+@keyframes darkAtmosphere {
+    0% {
+        background-position: 0% 0%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 50% 100%;
+    }
+}
+
+/* Dark futuristic top navigation */
+
+.topbar {
+    background: rgba(8, 11, 18, .82) !important;
+    border-bottom: 1px solid rgba(190, 205, 225, .15) !important;
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, .35),
+        inset 0 -1px 0 rgba(255,255,255,.025);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+}
+
+/* Navigation text */
+
+.topbar nav a {
+    color: #d8e0eb !important;
+}
+
+.topbar nav a:hover {
+    color: #ffffff !important;
+}
+
+.topbar nav a::after {
+    background: #c9dcf5 !important;
+}
+
+/* Brand and logo */
+
+.topbar .brand {
+    color: #ffffff !important;
+}
+
+.topbar .brand-mark {
+    border: 2px solid rgba(205, 220, 240, .5);
+    box-shadow: 0 0 20px rgba(150, 185, 235, .2);
+}
+
+/* Mobile menu button */
+
+.menu-btn {
+    color: #ffffff !important;
+    border-color: rgba(190, 205, 225, .25) !important;
+}
+
+/* General text */
+
+h1, h2, h3, h4, strong {
+    color: #f3f6fc;
+}
+
+p, small {
+    color: var(--muted);
+}
+
+/* Selection highlight */
+
+::selection {
+    color: #080b12;
+    background: #c9d9ef;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
+    }
+}
+
+
+
