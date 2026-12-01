@@ -1842,6 +1842,79 @@ body {
 }
 
 
+/* ==========================================
+   PREMIUM BUTTON INTERACTIONS
+========================================== */
+
+.hero-buttons a,
+.contact-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        background .3s ease;
+}
+
+/* Silver light sweep */
+
+.hero-buttons a::before,
+.contact-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,.45),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left .6s ease;
+    pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hero-buttons a:hover,
+    .contact-btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 25px rgba(25,30,40,.16);
+    }
+
+    .hero-buttons a:hover::before,
+    .contact-btn:hover::before {
+        left: 140%;
+    }
+}
+
+.hero-buttons a:active,
+.contact-btn:active {
+    transform: translateY(-1px) scale(.98);
+}
+
+/* Keyboard accessibility */
+
+.hero-buttons a:focus-visible,
+.contact-btn:focus-visible {
+    outline: 3px solid #858d97;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-buttons a,
+    .contact-btn,
+    .hero-buttons a::before,
+    .contact-btn::before {
+        transition: none;
+    }
+}
+
 
 
 
