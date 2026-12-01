@@ -2521,3 +2521,15 @@ section h2::after {
     0% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
 }
+/* 3D MOUSE RESPONSE */
+
+.hero-photo-frame {
+    transition: transform .25s ease-out;
+}
+
+.hero-visual:hover .hero-photo-frame {
+    transform:
+        rotateY(var(--pointer-x, 0deg))
+        rotateX(var(--pointer-y, 0deg))
+        translateZ(15px);
+}
