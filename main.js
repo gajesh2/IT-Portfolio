@@ -135,7 +135,16 @@ function initialiseCounters() {
 
     });
 }
+/* FUTURISTIC CURSOR FOLLOW EFFECT */
 
+const cursorGlow = document.querySelector('.cursor-glow');
+
+if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
+    document.addEventListener('mousemove', (event) => {
+        cursorGlow.style.left = `${event.clientX}px`;
+        cursorGlow.style.top = `${event.clientY}px`;
+    });
+}
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initialiseCounters);
 } else {
