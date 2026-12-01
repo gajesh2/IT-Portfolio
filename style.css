@@ -1916,5 +1916,85 @@ body {
 }
 
 
+/* ==========================================
+   PROFESSIONAL STATISTICS SECTION
+========================================== */
+
+.stats-section {
+    position: relative;
+    z-index: 2;
+    margin-top: 20px;
+    margin-bottom: 65px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.stat-card {
+    position: relative;
+    padding: 30px 18px;
+    text-align: center;
+    overflow: hidden;
+    border: 1px solid rgba(40, 45, 55, .12);
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.92),
+        rgba(225,228,233,.72)
+    );
+    box-shadow:
+        8px 10px 24px rgba(25,30,40,.07),
+        inset 1px 1px 3px rgba(255,255,255,.9);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 35px rgba(25,30,40,.13);
+}
+
+.stat-number,
+.stat-suffix {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(35px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1;
+    color: #252a32;
+}
+
+.stat-suffix {
+    font-size: 30px;
+    margin-left: 3px;
+}
+
+.stat-card p {
+    margin: 12px 0 0;
+    color: #626a73;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+@media (max-width: 700px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 24px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stat-card {
+        transition: none;
+    }
+}
+
 
 
