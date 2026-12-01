@@ -3118,3 +3118,36 @@ section.wrap:not(.hero)::after {
     box-shadow: 0 0 14px rgba(175,210,255,.65);
     transition: width .08s linear;
 }
+/* FUTURISTIC BACK TO TOP BUTTON */
+
+.back-to-top {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,220,250,.45);
+    background: rgba(20,30,46,.92);
+    color: #fff;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all .35s ease;
+    box-shadow: 0 0 20px rgba(130,170,230,.2);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: #344862;
+    box-shadow: 0 0 28px rgba(150,195,255,.4);
+    transform: translateY(-5px);
+}
