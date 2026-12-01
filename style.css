@@ -515,3 +515,501 @@ body {
     font-size: 14px;
 }
 
+
+/* =========================================
+   GAJESHWARAN PORTFOLIO - MONOCHROME 3D
+========================================= */
+
+:root {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel2: #e8eaed;
+    --text: #17191d;
+    --muted: #626a73;
+    --blue: #454b54;
+    --teal: #858d97;
+    --line: rgba(30, 35, 42, 0.14);
+    --mono: 'DM Mono', monospace;
+    --head: 'Space Grotesk', sans-serif;
+    --body: 'Manrope', sans-serif;
+}
+
+/* MAIN BACKGROUND */
+html {
+    background: var(--bg);
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 80% 5%, rgba(160,165,173,.18), transparent 35%),
+        var(--bg);
+    color: var(--text);
+}
+
+/* NAVIGATION */
+.topbar {
+    background: rgba(255,255,255,.88);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 5px 25px rgba(0,0,0,.04);
+}
+
+.brand {
+    color: #17191d;
+}
+
+.brand-mark {
+    border-color: #555c65;
+    color: #17191d;
+}
+
+.topbar nav {
+    color: #555d67;
+}
+
+.topbar nav a:hover,
+.social a:hover {
+    color: #111318;
+}
+
+.nav-resume {
+    border-color: #777e87;
+    color: #17191d !important;
+}
+
+/* HERO */
+.hero {
+    perspective: 1200px;
+}
+
+.hero:before {
+    background: radial-gradient(
+        circle,
+        rgba(130,137,147,.22),
+        transparent 70%
+    );
+}
+
+.hero h1 {
+    color: #111318;
+}
+
+.hero h1 em,
+.contact-inner h2 em {
+    color: #707781;
+}
+
+.accent,
+.kicker,
+.eyebrow,
+.section-label {
+    color: #555d67;
+}
+
+.availability {
+    color: #424951;
+}
+
+.availability i {
+    background: #777f89;
+    box-shadow: 0 0 14px rgba(90,98,108,.4);
+}
+
+.intro,
+.section-grid>div p,
+.section-heading p {
+    color: #626a73;
+}
+
+.intro strong {
+    color: #17191d;
+}
+
+/* BUTTONS */
+.button.primary {
+    background: #17191d;
+    color: #ffffff;
+}
+
+.button.primary:hover {
+    background: #555d67;
+    color: #ffffff;
+}
+
+.button.secondary {
+    border-color: #aeb3ba;
+    color: #17191d;
+}
+
+.button.secondary:hover {
+    border-color: #17191d;
+    background: #e9eaec;
+}
+
+/* HERO VISUAL */
+.orbit {
+    border-color: rgba(90,98,108,.22);
+}
+
+.terminal {
+    background: linear-gradient(145deg,#292d33,#111318);
+    border: 1px solid #777e87;
+    box-shadow: 0 35px 90px rgba(0,0,0,.22);
+}
+
+.terminal-head {
+    border-color: rgba(255,255,255,.15);
+    color: #c4c8ce;
+}
+
+.terminal-body {
+    color: #e5e7eb;
+}
+
+.terminal-body .blue {
+    color: #d5d9df;
+}
+
+.terminal-body .success {
+    color: #aeb5bd;
+}
+
+.metric strong {
+    color: #ffffff;
+}
+
+.metric small,
+.muted {
+    color: #aeb5bd;
+}
+
+.float-tag {
+    background: rgba(255,255,255,.94);
+    border-color: #c4c8ce;
+    color: #292d33;
+    box-shadow: 0 12px 35px rgba(0,0,0,.1);
+}
+
+.float-tag span {
+    color: #777e87;
+}
+
+/* SECTION BACKGROUNDS */
+.section {
+    background: #f4f5f6;
+}
+
+.section-alt {
+    background: #e8eaed;
+    border-color: rgba(30,35,42,.12);
+}
+
+.section h2,
+.section-heading h2 {
+    color: #17191d;
+}
+
+.section-grid .lead {
+    color: #252930;
+}
+
+.facts {
+    border-color: var(--line);
+}
+
+.facts b {
+    color: #454b54;
+}
+
+.facts span {
+    color: #626a73;
+}
+
+/* EXPERIENCE */
+.job {
+    border-color: var(--line);
+}
+
+.job h3 {
+    color: #17191d;
+}
+
+.job h4,
+.job-date {
+    color: #555d67;
+}
+
+.job-date span,
+.job ul {
+    color: #626a73;
+}
+
+/* SKILLS */
+.skill-card,
+.about-card,
+.experience-card,
+.project-card,
+.credential-card {
+    background: linear-gradient(145deg,#ffffff,#eceef0);
+    border: 1px solid rgba(50,55,63,.15);
+    box-shadow: 0 12px 30px rgba(0,0,0,.055);
+    color: #292d33;
+}
+
+.skill-card:hover,
+.project-card:hover,
+.experience-card:hover,
+.credential-card:hover,
+.about-card:hover {
+    border-color: #707781;
+    box-shadow: 0 22px 45px rgba(0,0,0,.12);
+    transform: translateY(-6px) rotateX(1deg);
+}
+
+.skill-card h3,
+.experience-card summary strong,
+.project-card summary h3,
+.credential-card h3 {
+    color: #17191d;
+}
+
+.skill-card p,
+.experience-card summary small,
+.project-card summary p,
+.credential-card p,
+.about-card {
+    color: #626a73;
+}
+
+.skill-tags span,
+.project-tags span {
+    background: #e5e7ea;
+    border-color: #c4c8ce;
+    color: #292d33;
+}
+
+.skill-tags span:hover {
+    background: #292d33;
+    color: #ffffff;
+}
+
+/* EXPERIENCE AND PROJECT EXPANSION */
+.experience-date,
+.experience-card summary::after,
+.project-number,
+.project-toggle,
+.project-details h4,
+.project-link,
+.credential-label {
+    color: #454b54;
+}
+
+.experience-details,
+.project-details {
+    color: #505761;
+    border-color: var(--line);
+}
+
+.experience-details li,
+.project-details li {
+    color: #505761;
+}
+
+/* PROJECT CARDS */
+.project {
+    background: #ffffff;
+    border-color: #d4d7dc;
+    box-shadow: 0 12px 30px rgba(0,0,0,.06);
+}
+
+.project:hover {
+    border-color: #777e87;
+    box-shadow: 0 22px 45px rgba(0,0,0,.12);
+}
+
+.project h3 {
+    color: #17191d;
+}
+
+.project p {
+    color: #626a73;
+}
+
+.project-meta {
+    color: #555d67;
+}
+
+.tags span {
+    color: #555d67;
+    border-color: #d0d3d8;
+}
+
+/* PROJECT ART */
+.project-art {
+    background: linear-gradient(145deg,#e5e7ea,#c9cdd2);
+}
+
+.art-agent,
+.art-data {
+    background: linear-gradient(145deg,#dfe2e6,#aeb4bc);
+}
+
+.window {
+    background: #292d33;
+    border-color: #777e87;
+}
+
+.window-top,
+.data-label {
+    color: #ffffff;
+}
+
+.window-line {
+    background: #626a73;
+}
+
+.window-chip {
+    background: #e5e7ea;
+    color: #292d33;
+}
+
+.art-server {
+    background: radial-gradient(circle,#858d97,#292d33);
+}
+
+.server-stack i {
+    background: #292d33;
+    border-color: #c1c6cd;
+}
+
+/* CREDENTIALS */
+.credential-row>div {
+    background: #ffffff;
+    border-color: #454b54;
+}
+
+.credential-row h3 {
+    color: #17191d;
+}
+
+.credential-row p {
+    color: #626a73;
+}
+
+/* CONTACT */
+.contact-section {
+    background:
+        radial-gradient(ellipse at 80% 20%,rgba(255,255,255,.09),transparent 40%),
+        linear-gradient(125deg,#292d33,#111318);
+    border-color: #555d67;
+}
+
+.contact-inner h2,
+.contact-inner h2 em {
+    color: #ffffff;
+}
+
+.contact-inner>p {
+    color: #c5c9cf;
+}
+
+.contact-inner small {
+    color: #aeb5bd;
+}
+
+.contact-btn,
+.contact-btn.primary {
+    border-color: #d1d5da;
+    background: #ffffff;
+    color: #17191d;
+}
+
+.contact-btn:hover {
+    background: #b5bac1;
+}
+
+/* FOOTER */
+.footer {
+    background: #f4f5f6;
+    color: #626a73;
+}
+
+.footer>a:last-child {
+    color: #292d33;
+}
+
+/* PROFILE PHOTO */
+.topbar .brand .brand-mark {
+    border-color: #777e87;
+    box-shadow: 0 0 0 4px rgba(130,137,147,.13);
+}
+
+/* 3D HOVER EFFECTS */
+.skill-card,
+.project,
+.project-card,
+.credential-card,
+.experience-card {
+    transform-style: preserve-3d;
+    transition: transform .35s ease, box-shadow .35s ease,
+                border-color .35s ease;
+}
+
+.project-art {
+    transition: transform .4s ease;
+}
+
+.project:hover .project-art {
+    transform: scale(1.025);
+}
+
+/* FLOATING TERMINAL */
+.terminal {
+    animation: terminalFloat 6s ease-in-out infinite;
+}
+
+@keyframes terminalFloat {
+    0%,100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(-1deg);
+    }
+}
+
+/* ORBIT ANIMATION */
+.orbit-one {
+    animation: orbitSpin 22s linear infinite;
+}
+
+.orbit-two {
+    animation: orbitSpin 30s linear infinite reverse;
+}
+
+@keyframes orbitSpin {
+    from { rotate: 0deg; }
+    to { rotate: 360deg; }
+}
+
+/* MOBILE */
+@media(max-width:800px) {
+    .topbar nav {
+        background: #ffffff;
+        border-color: #d4d7dc;
+    }
+
+    .menu-btn {
+        color: #17191d;
+    }
+}
+
+/* ACCESSIBILITY */
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
