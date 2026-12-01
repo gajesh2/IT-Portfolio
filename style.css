@@ -3100,3 +3100,21 @@ section.wrap:not(.hero)::after {
         animation: none;
     }
 }
+/* FUTURISTIC SCROLL PROGRESS */
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    z-index: 10001;
+    background: linear-gradient(
+        90deg,
+        #7189aa,
+        #ffffff,
+        #9eb9df
+    );
+    box-shadow: 0 0 14px rgba(175,210,255,.65);
+    transition: width .08s linear;
+}
