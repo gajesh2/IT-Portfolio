@@ -2533,3 +2533,71 @@ section h2::after {
         rotateX(var(--pointer-y, 0deg))
         translateZ(15px);
 }
+/* =====================================
+   FUTURISTIC GLOWING BUTTONS
+===================================== */
+
+.hero-buttons a,
+.contact-btn,
+button,
+.btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: #f3f6fc !important;
+    background: linear-gradient(
+        135deg,
+        #273449,
+        #111a29 55%,
+        #34445c
+    ) !important;
+    border: 1px solid rgba(205,220,245,.4) !important;
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.15);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.hero-buttons a::before,
+.contact-btn::before,
+button::before,
+.btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255,255,255,.22) 50%,
+        transparent 80%
+    );
+    transform: translateX(-120%);
+    transition: transform .65s ease;
+}
+
+.hero-buttons a:hover,
+.contact-btn:hover,
+button:hover,
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 14px 35px rgba(0,0,0,.5),
+        0 0 25px rgba(150,190,245,.22);
+}
+
+.hero-buttons a:hover::before,
+.contact-btn:hover::before,
+button:hover::before,
+.btn:hover::before {
+    transform: translateX(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-buttons a,
+    .contact-btn,
+    button,
+    .btn {
+        transition: none;
+    }
+}
