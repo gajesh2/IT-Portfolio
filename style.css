@@ -2345,3 +2345,104 @@ body::after {
     }
 }
 
+
+/* =====================================
+   3D GLASS CARDS
+===================================== */
+
+.about-card,
+.experience-card,
+.skill-card,
+.project-card,
+.credential-card,
+.stat-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        rgba(27,35,49,.92),
+        rgba(12,17,27,.96)
+    ) !important;
+    border: 1px solid rgba(190,210,240,.17) !important;
+    border-radius: 18px;
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.28),
+        inset 0 1px 0 rgba(255,255,255,.07);
+    transform: perspective(900px) translateZ(0);
+    transition:
+        transform .4s ease,
+        border-color .4s ease,
+        box-shadow .4s ease;
+}
+
+.about-card::before,
+.experience-card::before,
+.skill-card::before,
+.project-card::before,
+.credential-card::before,
+.stat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(190,215,250,.10) 50%,
+        transparent 80%
+    );
+    transform: translateX(-100%);
+    transition: transform .7s ease, opacity .4s ease;
+}
+
+.about-card:hover,
+.experience-card:hover,
+.skill-card:hover,
+.project-card:hover,
+.credential-card:hover,
+.stat-card:hover {
+    transform: perspective(900px) translateY(-9px) rotateX(2deg);
+    border-color: rgba(190,215,250,.48) !important;
+    box-shadow:
+        0 25px 55px rgba(0,0,0,.48),
+        0 0 28px rgba(125,165,225,.12),
+        inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+.about-card:hover::before,
+.experience-card:hover::before,
+.skill-card:hover::before,
+.project-card:hover::before,
+.credential-card:hover::before,
+.stat-card:hover::before {
+    opacity: 1;
+    transform: translateX(100%);
+}
+
+.skill-card,
+.project-card,
+.credential-card,
+.stat-card {
+    transform-style: preserve-3d;
+}
+
+.skill-card h3,
+.project-card h3,
+.credential-card h3,
+.stat-card .stat-number {
+    text-shadow: 0 0 18px rgba(175,205,245,.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-card,
+    .experience-card,
+    .skill-card,
+    .project-card,
+    .credential-card,
+    .stat-card {
+        transition: none;
+    }
+}
