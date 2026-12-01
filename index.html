@@ -46,4 +46,26 @@
 </main>
 <footer class="footer wrap"><a class="brand" href="#home"><span class="brand-mark">GD</span><span>GAJESHWARAN<span class="brand-sub">IT SUPPORT PORTFOLIO</span></span></a><span>Built with curiosity & a troubleshooting mindset · © <span id="year"></span></span><a href="#home">BACK TO TOP ↑</a></footer>
 <script src="assets/js/main.js"></script>
+
+  <script>
+document.querySelectorAll(
+  '.section, .contact-section, .skill-card, .project, .job'
+).forEach(element => {
+  element.classList.add('reveal');
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+</script>
+  
 </body></html>
