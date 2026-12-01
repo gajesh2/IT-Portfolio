@@ -3032,3 +3032,26 @@ button:hover::before,
         animation: none;
     }
 }
+/* LOADER VISIBILITY FIX */
+
+.site-loader {
+    opacity: 1;
+    visibility: visible;
+}
+
+.site-loader.loader-hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+body {
+    color: #f2f5fa !important;
+}
+
+main,
+header,
+footer,
+section {
+    visibility: visible !important;
+}
