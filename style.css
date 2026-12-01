@@ -2497,3 +2497,27 @@ section h2::after {
         animation: none;
     }
 }
+/* FORCE METALLIC NAME GRADIENT */
+
+.hero-content h2 span {
+    color: #c5d3e8 !important;
+    background: linear-gradient(
+        90deg,
+        #788ba8 0%,
+        #ffffff 25%,
+        #9eafc8 45%,
+        #ffffff 65%,
+        #7186a5 100%
+    ) !important;
+    background-size: 300% 100% !important;
+    -webkit-text-fill-color: transparent !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    animation: silverMetalMove 4s ease-in-out infinite !important;
+    filter: drop-shadow(0 0 12px rgba(170,200,240,.35));
+}
+
+@keyframes silverMetalMove {
+    0% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
