@@ -1,4 +1,3 @@
-
 // ==========================================
 // MOBILE NAVIGATION
 // ==========================================
@@ -6,22 +5,21 @@
 const menuButton = document.querySelector('.menu-btn');
 const nav = document.querySelector('#nav');
 
-if (menuButton && nav) {
-    menuButton.addEventListener('click', () => {
-        const isOpen = nav.classList.toggle('open');
-        menuButton.setAttribute('aria-expanded', String(isOpen));
-    });
+menuButton?.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(open));
+});
 
-    nav.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            nav.classList.remove('open');
-            menuButton.setAttribute('aria-expanded', 'false');
-        });
+nav?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuButton?.setAttribute('aria-expanded', 'false');
     });
-}
+});
+
 
 // ==========================================
-// AUTOMATIC COPYRIGHT YEAR
+// FOOTER YEAR
 // ==========================================
 
 const yearElement = document.querySelector('#year');
@@ -30,54 +28,43 @@ if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
 }
 
+
 // ==========================================
-// SCROLL REVEAL ANIMATIONS
+// CINEMATIC SCROLL REVEAL
 // ==========================================
 
-document.addEventListener('DOMContentLoaded', () => {
+const revealElements = document.querySelectorAll(
+    '.about-card, .experience-card, .skill-card, .project-card, .credential-card, .contact-section, .stat-card'
+);
 
-    const animatedElements = document.querySelectorAll(
-        '.about-card, .experience-card, .skill-card, ' +
-        '.project-card, .credential-card, .contact-section'
-    );
-
-    const prefersReducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-        animatedElements.forEach(element => {
-            element.classList.add('active');
-        });
-        return;
-    }
-
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, {
-        threshold: 0.12
-    });
-
-    animatedElements.forEach(element => {
-        element.classList.add('reveal');
-        observer.observe(element);
-    });
-
+revealElements.forEach(element => {
+    element.classList.add('reveal');
 });
 
-/* =====================================
-   INTERACTIVE 3D HERO MOUSE EFFECT
-===================================== */
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});
+
+
+// ==========================================
+// 3D HERO MOUSE MOVEMENT
+// ==========================================
 
 const heroVisual = document.querySelector('.hero-visual');
 
 if (heroVisual && window.matchMedia('(pointer: fine)').matches) {
-    heroVisual.addEventListener('mousemove', (event) => {
+    heroVisual.addEventListener('mousemove', event => {
         const rect = heroVisual.getBoundingClientRect();
 
         const x = (event.clientX - rect.left) / rect.width;
@@ -96,16 +83,15 @@ if (heroVisual && window.matchMedia('(pointer: fine)').matches) {
     });
 }
 
-/* ==========================================
-   PROFESSIONAL STATISTICS COUNTERS
-========================================== */
+
+// ==========================================
+// PROFESSIONAL STATISTICS COUNTERS
+// ==========================================
 
 function initialiseCounters() {
-
     const counters = document.querySelectorAll('.stat-number');
 
     counters.forEach(counter => {
-
         const target = Number(counter.dataset.count);
 
         if (!Number.isFinite(target)) return;
@@ -114,12 +100,7 @@ function initialiseCounters() {
         const startTime = performance.now();
 
         function updateCounter(currentTime) {
-
-            const progress = Math.min(
-                (currentTime - startTime) / duration,
-                1
-            );
-
+            const progress = Math.min((currentTime - startTime) / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
 
             counter.textContent = Math.floor(target * eased);
@@ -132,21 +113,25 @@ function initialiseCounters() {
         }
 
         requestAnimationFrame(updateCounter);
-
     });
 }
-/* FUTURISTIC CURSOR FOLLOW EFFECT */
 
-const cursorGlow = document.querySelector('.cursor-glow');
-
-if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
-    document.addEventListener('mousemove', (event) => {
-        cursorGlow.style.left = `${event.clientX}px`;
-        cursorGlow.style.top = `${event.clientY}px`;
-    });
-}
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initialiseCounters);
 } else {
     initialiseCounters();
+}
+
+
+// ==========================================
+// FUTURISTIC CURSOR GLOW
+// ==========================================
+
+const cursorGlow = document.querySelector('.cursor-glow');
+
+if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
+    document.addEventListener('mousemove', event => {
+        cursorGlow.style.left = `${event.clientX}px`;
+        cursorGlow.style.top = `${event.clientY}px`;
+    });
 }
