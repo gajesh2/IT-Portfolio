@@ -236,4 +236,58 @@ body {
     }
 }
 
+/* SKILLS SECTION */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.skill-card {
+    background: #10213a;
+    border: 1px solid rgba(100, 216, 203, 0.2);
+    border-radius: 15px;
+    padding: 24px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: #64d8cb;
+}
+
+.skill-card h3 {
+    color: #f1f5f9;
+    font-size: 17px;
+    margin: 0 0 18px;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.skill-tags span {
+    background: rgba(100, 216, 203, 0.09);
+    border: 1px solid rgba(100, 216, 203, 0.2);
+    color: #b9eee7;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.skill-tags span:hover {
+    background: #64d8cb;
+    color: #081426;
+}
+
+@media (max-width: 700px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 
