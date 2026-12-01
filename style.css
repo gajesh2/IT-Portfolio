@@ -2284,3 +2284,64 @@ p, small {
     }
 }
 
+/* =====================================
+   FUTURISTIC ANIMATED BACKGROUND
+===================================== */
+
+body {
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(170,195,230,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(170,195,230,.045) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+    animation: gridDrift 25s linear infinite;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 420px;
+    height: 420px;
+    top: 15%;
+    left: -180px;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+    background: rgba(65,110,180,.13);
+    filter: blur(100px);
+    animation: glowDrift 12s ease-in-out infinite alternate;
+}
+
+@keyframes gridDrift {
+    from { transform: translateY(0); }
+    to { transform: translateY(55px); }
+}
+
+@keyframes glowDrift {
+    from {
+        transform: translate(0,0) scale(1);
+        opacity: .45;
+    }
+    to {
+        transform: translate(180px,100px) scale(1.35);
+        opacity: .9;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none !important;
+    }
+}
+
