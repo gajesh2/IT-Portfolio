@@ -178,3 +178,23 @@ if (window.matchMedia('(pointer: fine)').matches) {
         });
     });
 }
+/* SCROLL PROGRESS INDICATOR */
+
+const scrollProgress = document.querySelector('#scrollProgress');
+
+function updateScrollProgress() {
+    if (!scrollProgress) return;
+
+    const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = scrollableHeight > 0
+        ? (window.scrollY / scrollableHeight) * 100
+        : 0;
+
+    scrollProgress.style.width = `${progress}%`;
+}
+
+window.addEventListener('scroll', updateScrollProgress, { passive: true });
+window.addEventListener('resize', updateScrollProgress);
+updateScrollProgress();
