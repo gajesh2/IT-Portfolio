@@ -135,3 +135,18 @@ if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
         cursorGlow.style.top = `${event.clientY}px`;
     });
 }
+/* CINEMATIC LOADER */
+
+window.addEventListener('load', () => {
+    const loader = document.querySelector('#siteLoader');
+
+    if (loader) {
+        setTimeout(() => {
+            loader.classList.add('loader-hidden');
+
+            setTimeout(() => {
+                loader.remove();
+            }, 800);
+        }, 900);
+    }
+});
