@@ -499,7 +499,7 @@ body {
     transition: 0.3s ease;
 }
 
-.contact-btn:hover,
+.contact-btn: hover,
 .contact-btn.primary {
     background: #64d8cb;
     color: #081426;
