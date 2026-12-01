@@ -461,3 +461,57 @@ body {
     }
 }
 
+/* CONTACT SECTION */
+.contact-content {
+    text-align: center;
+    padding-top: 65px;
+    padding-bottom: 65px;
+}
+
+.contact-content h2 {
+    color: #f1f5f9;
+    font-size: clamp(25px, 4vw, 38px);
+    margin: 15px 0;
+}
+
+.contact-intro {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: #aebed0;
+    line-height: 1.8;
+}
+
+.contact-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.contact-btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 1px solid #64d8cb;
+    border-radius: 8px;
+    color: #64d8cb;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.contact-btn:hover,
+.contact-btn.primary {
+    background: #64d8cb;
+    color: #081426;
+}
+
+.contact-email {
+    margin-top: 28px;
+    color: #f1f5f9;
+}
+
+.contact-location {
+    color: #aebed0;
+    font-size: 14px;
+}
+
