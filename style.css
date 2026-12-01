@@ -2895,3 +2895,59 @@ button:hover::before,
         transition: none;
     }
 }
+/* =====================================
+   FUTURISTIC NAVIGATION
+===================================== */
+
+.topbar {
+    background: rgba(5,8,14,.82) !important;
+    border-bottom: 1px solid rgba(180,205,240,.16) !important;
+    box-shadow: 0 8px 35px rgba(0,0,0,.3);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+}
+
+.topbar nav a {
+    position: relative;
+    color: #cbd6e6 !important;
+    transition: color .3s ease, text-shadow .3s ease;
+}
+
+.topbar nav a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #829bbd, #f1f6ff);
+    box-shadow: 0 0 12px rgba(180,210,250,.45);
+    transition: width .35s ease, left .35s ease;
+}
+
+.topbar nav a:hover {
+    color: #fff !important;
+    text-shadow: 0 0 12px rgba(190,215,250,.3);
+}
+
+.topbar nav a:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+.topbar .brand {
+    color: #f3f6fc !important;
+    text-shadow: 0 0 15px rgba(170,200,240,.15);
+}
+
+.topbar .brand-mark {
+    box-shadow:
+        0 0 15px rgba(140,180,230,.2),
+        inset 0 0 10px rgba(180,210,250,.1);
+}
+
+@media (max-width: 700px) {
+    .topbar nav a::after {
+        display: none;
+    }
+}
