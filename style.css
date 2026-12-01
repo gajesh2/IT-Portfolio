@@ -2721,3 +2721,42 @@ button:hover::before,
         animation: none;
     }
 }
+/* =====================================
+   ANIMATED NEON CARD BORDERS
+===================================== */
+
+.skill-card,
+.project-card,
+.credential-card,
+.stat-card,
+.about-card {
+    background:
+        linear-gradient(145deg, #151e2c, #0c121d) padding-box,
+        linear-gradient(
+            130deg,
+            rgba(120,150,190,.2),
+            rgba(220,235,255,.65),
+            rgba(100,135,180,.15),
+            rgba(190,215,245,.45)
+        ) border-box !important;
+
+    border: 1px solid transparent !important;
+    background-size: 100% 100%, 300% 300%;
+    animation: neonBorderFlow 8s ease infinite;
+}
+
+@keyframes neonBorderFlow {
+    0% { background-position: 0 0, 0% 50%; }
+    50% { background-position: 0 0, 100% 50%; }
+    100% { background-position: 0 0, 0% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skill-card,
+    .project-card,
+    .credential-card,
+    .stat-card,
+    .about-card {
+        animation: none;
+    }
+}
