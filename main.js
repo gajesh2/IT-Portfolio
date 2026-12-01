@@ -70,34 +70,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
-// ==========================================
-// SUBTLE 3D HERO MOUSE MOVEMENT
-// ==========================================
+/* =====================================
+   INTERACTIVE 3D HERO MOUSE EFFECT
+===================================== */
 
 const heroVisual = document.querySelector('.hero-visual');
 
-if (
-    heroVisual &&
-    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-) {
-    heroVisual.addEventListener('mousemove', event => {
-        const bounds = heroVisual.getBoundingClientRect();
+if (heroVisual && window.matchMedia('(pointer: fine)').matches) {
+    heroVisual.addEventListener('mousemove', (event) => {
+        const rect = heroVisual.getBoundingClientRect();
 
-        const x = (event.clientX - bounds.left) / bounds.width;
-        const y = (event.clientY - bounds.top) / bounds.height;
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
 
-        heroVisual.style.setProperty('--pointer-x', (x - 0.5).toFixed(3));
-        heroVisual.style.setProperty('--pointer-y', (y - 0.5).toFixed(3));
+        const rotateY = (x - 0.5) * 18;
+        const rotateX = (0.5 - y) * 18;
+
+        heroVisual.style.setProperty('--pointer-x', `${rotateY}deg`);
+        heroVisual.style.setProperty('--pointer-y', `${rotateX}deg`);
     });
 
     heroVisual.addEventListener('mouseleave', () => {
-        heroVisual.style.setProperty('--pointer-x', '0');
-        heroVisual.style.setProperty('--pointer-y', '0');
+        heroVisual.style.setProperty('--pointer-x', '0deg');
+        heroVisual.style.setProperty('--pointer-y', '0deg');
     });
 }
-
-
 
 /* ==========================================
    PROFESSIONAL STATISTICS COUNTERS
