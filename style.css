@@ -3459,3 +3459,25 @@ section.wrap:not(.hero)::after {
         animation: none;
     }
 }
+/* FIX TEXT AND NUMBER VISIBILITY */
+
+.about-card,
+.experience-details,
+.project-details {
+    color: #cbd6e6 !important;
+}
+
+.experience-date,
+.credential-label,
+.project-link {
+    color: #b8c9e2 !important;
+}
+
+.stat-number,
+.stat-suffix {
+    color: #f2f5fa !important;
+}
+
+.stat-card p {
+    color: #aebbd0 !important;
+}
