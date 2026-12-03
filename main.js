@@ -135,21 +135,39 @@ if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
         cursorGlow.style.top = `${event.clientY}px`;
     });
 }
-/* CINEMATIC LOADER */
+
+/* =========================================
+   CINEMATIC OPENING SEQUENCE
+========================================= */
 
 window.addEventListener('load', () => {
     const loader = document.querySelector('#siteLoader');
+    const skipButton = document.querySelector('#skipIntro');
 
-    if (loader) {
+    if (!loader) return;
+
+    let dismissed = false;
+
+    function dismissIntro() {
+        if (dismissed) return;
+
+        dismissed = true;
+        loader.classList.add('loader-hidden');
+
         setTimeout(() => {
-            loader.classList.add('loader-hidden');
-
-            setTimeout(() => {
-                loader.remove();
-            }, 800);
-        }, 900);
+            loader.remove();
+        }, 1100);
     }
+
+    skipButton?.addEventListener('click', dismissIntro);
+
+    const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    setTimeout(dismissIntro, reducedMotion ? 500 : 3400);
 });
+
 /* =====================================
    INTERACTIVE 3D CARD TILT
 ===================================== */
