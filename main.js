@@ -165,7 +165,7 @@ window.addEventListener('load', () => {
         '(prefers-reduced-motion: reduce)'
     ).matches;
 
-    setTimeout(dismissIntro, reducedMotion ? 500 : 3400);
+    setTimeout(dismissIntro, reducedMotion ? 500 : 5000);
 });
 
 /* =====================================
