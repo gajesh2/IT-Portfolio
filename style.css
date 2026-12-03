@@ -6,29 +6,30 @@
    Colour palette supplied by the owner
 ===================================================== */
 
+
 :root {
-    --bg: #0b2a3d;
-    --navy: #0b2a3d;
-    --blue: #104E6f;
-    --ocean: #1e7ea0;
-    --cyan: #4db6d6;
-    --ice: #a9e4f7;
-    --white: #e6f8ff;
+    /* LUXURY CRIMSON & GOLD THEME */
+    --bg: #100001;
+    --panel: #1b0305;
+    --panel2: #290509;
 
-    --surface: rgba(16, 78, 111, .24);
-    --surface-strong: rgba(16, 78, 111, .52);
-    --line: rgba(169, 228, 247, .17);
+    --primary: #dc0208;
+    --accent: #ffef93;
 
-    --text: #e6f8ff;
-    --muted: #a9cbd9;
-    --accent: #4db6d6;
+    --text: #fff8e6;
+    --muted: #c8b9a8;
 
-    --shadow: 0 22px 65px rgba(0, 0, 0, .28);
-    --glow: 0 0 35px rgba(77, 182, 214, .17);
+    --border: rgba(255, 239, 147, 0.18);
 
-    --head: 'Space Grotesk', sans-serif;
-    --body: 'Manrope', sans-serif;
-    --mono: 'DM Mono', monospace;
+    --red-glow: rgba(220, 2, 8, 0.35);
+    --gold-glow: rgba(255, 239, 147, 0.15);
+
+    --gradient: linear-gradient(
+        135deg,
+        #100001,
+        #290509,
+        #dc0208
+    );
 }
 
 /* =====================================================
