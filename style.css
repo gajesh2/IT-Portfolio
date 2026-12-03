@@ -1534,3 +1534,359 @@ h1, h2, h3, h4, p {
         filter: none;
     }
 }
+
+/* =====================================================
+   LUXURY CINEMATIC REFINEMENT — PHOTO & COLOUR DETAILS
+===================================================== */
+
+/* HERO: balanced two-column layout */
+.hero {
+    display: block;
+    min-height: auto;
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+    align-items: center;
+    gap: 55px;
+    width: 100%;
+}
+
+.hero-content {
+    max-width: 100%;
+}
+
+/* PROFILE PHOTO: controlled portrait size */
+.hero-visual {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    min-height: 480px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-photo-frame {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 4 / 5;
+    padding: 9px;
+    overflow: hidden;
+    border-radius: 22px;
+    border: 1px solid rgba(169, 228, 247, .55);
+
+    background: linear-gradient(
+        145deg,
+        #4db6d6,
+        #104e6f 35%,
+        #0b2a3d 75%,
+        #1e7ea0
+    );
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, .45),
+        0 0 35px rgba(77, 182, 214, .18),
+        inset 0 0 20px rgba(230, 248, 255, .08);
+}
+
+.hero-photo-inner {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #104e6f;
+}
+
+.hero-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    transition: transform .8s ease;
+}
+
+.hero-photo-frame:hover .hero-photo {
+    transform: scale(1.045);
+}
+
+/* Elegant portrait caption */
+.hero-photo-caption {
+    position: absolute;
+    left: 9px;
+    right: 9px;
+    bottom: 9px;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 13px 12px;
+    background: linear-gradient(
+        transparent,
+        rgba(7, 27, 43, .95)
+    );
+    border-radius: 0 0 14px 14px;
+}
+
+.hero-photo-caption-label {
+    color: #e6f8ff;
+    font: 9px var(--mono);
+    letter-spacing: 1.5px;
+}
+
+.hero-photo-caption-location {
+    color: #a9e4f7;
+    font: 9px var(--mono);
+    letter-spacing: 1px;
+}
+
+/* Floating information panels */
+.hero-floating-card {
+    position: absolute;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 16px;
+    border: 1px solid rgba(169, 228, 247, .28);
+    border-radius: 10px;
+    background: rgba(11, 42, 61, .92);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .3);
+}
+
+.hero-floating-top {
+    top: 55px;
+    left: -35px;
+}
+
+.hero-floating-bottom {
+    right: -25px;
+    bottom: 65px;
+}
+
+.hero-floating-card strong {
+    display: block;
+    color: #e6f8ff;
+    font-size: 12px;
+}
+
+.hero-floating-card small {
+    display: block;
+    color: #a9cbd9;
+    font-size: 10px;
+}
+
+.floating-card-icon {
+    color: #4db6d6;
+    font-size: 22px;
+}
+
+/* Decorative orbit rings */
+.hero-orbit {
+    position: absolute;
+    border: 1px solid rgba(77, 182, 214, .2);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-orbit-one {
+    width: 430px;
+    height: 430px;
+    animation: portraitOrbit 25s linear infinite;
+}
+
+.hero-orbit-two {
+    width: 475px;
+    height: 475px;
+    border-style: dashed;
+    opacity: .5;
+    animation: portraitOrbit 40s linear infinite reverse;
+}
+
+@keyframes portraitOrbit {
+    to { transform: rotate(360deg); }
+}
+
+/* Hero skill labels */
+.hero-specialties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 25px;
+}
+
+.hero-specialties span {
+    padding: 7px 12px;
+    border: 1px solid rgba(77, 182, 214, .3);
+    border-radius: 30px;
+    color: #a9e4f7;
+    background: linear-gradient(
+        135deg,
+        rgba(30, 126, 160, .24),
+        rgba(16, 78, 111, .12)
+    );
+    font-size: 10px;
+    letter-spacing: .5px;
+    transition: all .3s ease;
+}
+
+.hero-specialties span:hover {
+    color: #e6f8ff;
+    border-color: #4db6d6;
+    background: rgba(30, 126, 160, .4);
+    transform: translateY(-3px);
+}
+
+/* Richer surfaces across portfolio sections */
+.about-card,
+.stat-card,
+.experience-card,
+.skill-card,
+.project-card,
+.credential-card {
+    background: linear-gradient(
+        145deg,
+        rgba(16, 78, 111, .42),
+        rgba(11, 42, 61, .72)
+    );
+    border: 1px solid rgba(169, 228, 247, .18);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .18);
+    transition:
+        border-color .35s ease,
+        box-shadow .35s ease,
+        transform .35s ease;
+}
+
+.about-card:hover,
+.stat-card:hover,
+.experience-card:hover,
+.skill-card:hover,
+.project-card:hover,
+.credential-card:hover {
+    border-color: rgba(77, 182, 214, .55);
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, .25),
+        0 0 24px rgba(77, 182, 214, .10);
+}
+
+/* Richer section dividers */
+.section-alt {
+    background:
+        radial-gradient(
+            ellipse at 90% 15%,
+            rgba(30, 126, 160, .18),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            rgba(16, 78, 111, .32),
+            rgba(7, 27, 43, .75)
+        );
+}
+
+/* Mobile and tablet portrait layout */
+@media (max-width: 850px) {
+    .hero {
+        padding-top: 70px;
+        padding-bottom: 75px;
+    }
+
+    .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-content .eyebrow {
+        justify-content: center;
+    }
+
+    .hero-content > p:not(.eyebrow) {
+        margin-inline: auto;
+    }
+
+    .hero-buttons,
+    .hero-specialties {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        max-width: 340px;
+        min-height: 440px;
+    }
+
+    .hero-photo-frame {
+        max-width: 310px;
+    }
+
+    .hero-floating-top {
+        left: -5px;
+    }
+
+    .hero-floating-bottom {
+        right: -5px;
+    }
+
+    .hero-orbit-one {
+        width: 370px;
+        height: 370px;
+    }
+
+    .hero-orbit-two {
+        width: 400px;
+        height: 400px;
+    }
+}
+
+/* Smaller phones */
+@media (max-width: 480px) {
+    .hero-visual {
+        max-width: 290px;
+        min-height: 390px;
+    }
+
+    .hero-photo-frame {
+        max-width: 270px;
+    }
+
+    .hero-floating-card {
+        padding: 9px 11px;
+    }
+
+    .hero-floating-top {
+        left: -8px;
+        top: 35px;
+    }
+
+    .hero-floating-bottom {
+        right: -8px;
+        bottom: 40px;
+    }
+
+    .hero-floating-card small {
+        font-size: 9px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .hero-orbit,
+    .hero-photo,
+    .hero-photo-frame,
+    .hero-specialties span {
+        animation: none !important;
+        transition: none !important;
+    }
+}
