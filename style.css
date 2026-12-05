@@ -1991,3 +1991,42 @@ h1, h2, h3, h4, p {
         animation-delay: 0ms !important;
     }
 }
+
+/* =========================================
+   CINEMATIC CAMERA — DEPTH LAYER
+========================================= */
+
+:root {
+    --camera-shift: 0px;
+    --camera-scale: 1;
+}
+
+.hero {
+    perspective: 1200px;
+}
+
+.hero::before {
+    will-change: transform;
+    transform: translate3d(0, var(--camera-shift), 0)
+               scale(var(--camera-scale));
+}
+
+.hero-visual {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.hero-photo-frame {
+    transform: translateZ(20px);
+    box-shadow:
+        0 35px 90px rgba(0, 0, 0, .65),
+        0 0 45px rgba(220, 2, 8, .16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before,
+    .hero-visual,
+    .hero-photo-frame {
+        transform: none !important;
+    }
+}
