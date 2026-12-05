@@ -28,36 +28,6 @@ if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
 }
 
-
-
-
-// ==========================================
-// 3D HERO MOUSE MOVEMENT
-// ==========================================
-
-const heroVisual = document.querySelector('.hero-visual');
-
-if (heroVisual && window.matchMedia('(pointer: fine)').matches) {
-    heroVisual.addEventListener('mousemove', event => {
-        const rect = heroVisual.getBoundingClientRect();
-
-        const x = (event.clientX - rect.left) / rect.width;
-        const y = (event.clientY - rect.top) / rect.height;
-
-        const rotateY = (x - 0.5) * 18;
-        const rotateX = (0.5 - y) * 18;
-
-        heroVisual.style.setProperty('--pointer-x', `${rotateY}deg`);
-        heroVisual.style.setProperty('--pointer-y', `${rotateX}deg`);
-    });
-
-    heroVisual.addEventListener('mouseleave', () => {
-        heroVisual.style.setProperty('--pointer-x', '0deg');
-        heroVisual.style.setProperty('--pointer-y', '0deg');
-    });
-}
-
-
 // ==========================================
 // PROFESSIONAL STATISTICS COUNTERS
 // ==========================================
