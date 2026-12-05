@@ -29,32 +29,6 @@ if (yearElement) {
 }
 
 
-// ==========================================
-// CINEMATIC SCROLL REVEAL
-// ==========================================
-
-const revealElements = document.querySelectorAll(
-    '.about-card, .experience-card, .skill-card, .project-card, .credential-card, .contact-section, .stat-card'
-);
-
-revealElements.forEach(element => {
-    element.classList.add('reveal');
-});
-
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            revealObserver.unobserve(entry.target);
-        }
-    });
-}, {
-    threshold: 0.12
-});
-
-revealElements.forEach(element => {
-    revealObserver.observe(element);
-});
 
 
 // ==========================================
@@ -168,34 +142,7 @@ window.addEventListener('load', () => {
     setTimeout(dismissIntro, reducedMotion ? 500 : 5000);
 });
 
-/* =====================================
-   INTERACTIVE 3D CARD TILT
-===================================== */
 
-const tiltCards = document.querySelectorAll(
-    '.skill-card, .project-card, .credential-card, .stat-card'
-);
-
-if (window.matchMedia('(pointer: fine)').matches) {
-    tiltCards.forEach(card => {
-        card.addEventListener('mousemove', event => {
-            const rect = card.getBoundingClientRect();
-
-            const x = (event.clientX - rect.left) / rect.width;
-            const y = (event.clientY - rect.top) / rect.height;
-
-            const rotateY = (x - 0.5) * 12;
-            const rotateX = (0.5 - y) * 12;
-
-            card.style.transform =
-                `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
-        });
-
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = '';
-        });
-    });
-}
 /* SCROLL PROGRESS INDICATOR */
 
 const scrollProgress = document.querySelector('#scrollProgress');
