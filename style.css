@@ -516,8 +516,8 @@ h1, h2, h3, h4, p {
 .hero-visual {
     position: relative;
     width: 100%;
-    max-width: 500px;
-    min-height: 590px;
+    max-width: 420px;
+    min-height: 520px;
     margin-inline: auto;
     display: flex;
     align-items: center;
@@ -1330,7 +1330,7 @@ h1, h2, h3, h4, p {
     }
 
     .hero-photo-frame {
-        max-width: 285px;
+        max-width: 350px;
     }
 
     .hero-orbit-one {
