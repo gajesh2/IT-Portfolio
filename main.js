@@ -150,3 +150,49 @@ if (backToTop) {
         });
     });
 }
+
+/* =========================================
+   CINEMATIC CAMERA MOVEMENT
+========================================= */
+
+(() => {
+    const root = document.documentElement;
+    const hero = document.querySelector('.hero');
+
+    if (!hero) return;
+
+    const reduceMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (reduceMotion) return;
+
+    let ticking = false;
+
+    function moveCamera() {
+        const scrollY = window.scrollY;
+        const heroHeight = hero.offsetHeight;
+
+        const progress = Math.min(
+            Math.max(scrollY / heroHeight, 0),
+            1
+        );
+
+        const shift = progress * -65;
+        const scale = 1 + progress * 0.035;
+
+        root.style.setProperty('--camera-shift', `${shift}px`);
+        root.style.setProperty('--camera-scale', scale);
+
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(moveCamera);
+            ticking = true;
+        }
+    }, { passive: true });
+
+    moveCamera();
+})();
