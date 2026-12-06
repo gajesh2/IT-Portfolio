@@ -525,6 +525,7 @@ h1, h2, h3, h4, p {
     isolation: isolate;
 }
 
+
 .hero-visual::before {
     content: "";
     position: absolute;
@@ -532,47 +533,15 @@ h1, h2, h3, h4, p {
     z-index: -1;
     background: radial-gradient(
         ellipse,
-        rgba(220,2,8,.25),
-        rgba(255,239,147,.08) 42%,
+        rgba(220,2,8,.30),
+        rgba(255,239,147,.12) 42%,
         transparent 72%
     );
     filter: blur(45px);
-}
-
-.hero-photo-frame {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 440px;
-    padding: 0;
-    aspect-ratio: auto;
-    overflow: visible;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-}
-
-.hero-photo-inner {
-    width: 100%;
-    height: auto;
-    overflow: visible;
-    border-radius: 0;
-    background: transparent;
-}
-
-.hero-photo {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    object-position: center bottom;
-    filter: drop-shadow(0 25px 45px rgba(0,0,0,.55));
-    transition: transform .7s ease;
-}
-
-.hero-photo-frame:hover .hero-photo {
-    transform: scale(1.025);
+    transform: translateY(var(--camera-shift, 0px))
+               scale(var(--camera-scale, 1));
+    transform-origin: center;
+    will-change: transform;
 }
 
 /* REMOVE OLD DECORATIVE ELEMENTS */
