@@ -196,3 +196,51 @@ if (backToTop) {
 
     moveCamera();
 })();
+
+/* =========================================
+   CINEMATIC HERO TITLE ROTATION
+========================================= */
+
+(() => {
+    const role = document.querySelector('#heroRole');
+
+    if (!role) return;
+
+    const titles = [
+        'IT Service Desk Analyst',
+        'IT Technical Support Specialist',
+        'IT Support & Troubleshooting'
+    ];
+
+    const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    let current = 0;
+
+    function changeTitle() {
+        current = (current + 1) % titles.length;
+
+        if (reducedMotion) {
+            role.textContent = titles[current];
+            return;
+        }
+
+        role.style.transition =
+            'opacity 500ms ease, transform 500ms ease, filter 500ms ease';
+
+        role.style.opacity = '0';
+        role.style.transform = 'translateY(12px)';
+        role.style.filter = 'blur(5px)';
+
+        setTimeout(() => {
+            role.textContent = titles[current];
+
+            role.style.opacity = '1';
+            role.style.transform = 'translateY(0)';
+            role.style.filter = 'blur(0)';
+        }, 500);
+    }
+
+    setInterval(changeTitle, 4000);
+})();
