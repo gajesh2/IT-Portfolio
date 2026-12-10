@@ -534,12 +534,14 @@ h1, h2, h3, h4, p {
     position: absolute;
     inset: 8% -8%;
     z-index: -1;
-    background: radial-gradient(
-        ellipse,
-        rgba(220,2,8,.30),
-        rgba(255,239,147,.12) 42%,
-        transparent 72%
-    );
+  background: radial-gradient(
+    ellipse at 48% 42%,
+    rgba(220, 2, 8, 0.42) 0%,
+    rgba(220, 2, 8, 0.20) 30%,
+    rgba(255, 239, 147, 0.16) 52%,
+    transparent 76%
+);
+filter: blur(55px);
     filter: blur(45px);
     transform: translateY(var(--camera-shift, 0px))
                scale(var(--camera-scale, 1));
