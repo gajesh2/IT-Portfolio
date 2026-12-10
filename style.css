@@ -1290,34 +1290,30 @@ box-shadow:
     letter-spacing: 2px;
 }
 .contact-signature {
-    display: grid;
-    grid-template-columns: 1fr auto;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    width: 100%;
-    max-width: 850px;
-    box-sizing: border-box;
-    margin: 75px auto 0;
-    padding-top: 22px;
-    border-top: 1px solid rgba(255, 239, 147, 0.18);
+    justify-content: center;
+    gap: 12px;
+    margin: 55px auto 0;
+    padding: 0;
+    border: none;
+    text-align: center;
 }
 
 .contact-signature span:first-child {
-    justify-self: start;
-    text-align: left;
     color: rgba(255, 239, 147, 0.65);
     font: 10px var(--mono);
     letter-spacing: 3px;
+    text-align: center;
 }
 
 .contact-signature span:last-child {
-    justify-self: end;
-    text-align: right;
     color: var(--gold-soft);
     font: 700 28px var(--head);
     letter-spacing: 2px;
-    text-shadow: 0 0 20px rgba(255, 239, 147, 0.2);
+    text-align: center;
 }
-
 /* FOOTER */
 
 .footer {
