@@ -1268,6 +1268,7 @@ box-shadow:
 .contact-location {
     color: var(--muted);
     font-size: 12px;
+   margin-top: 30px;
 }
 
 /* FOOTER */
