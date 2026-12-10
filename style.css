@@ -424,8 +424,11 @@ h1, h2, h3, h4, p {
 .hero-content h3 {
     margin: 0 0 22px;
     max-width: 650px;
+    min-height: 2.8em;
     color: var(--gold-soft);
-    font: 500 clamp(15px, 2vw, 21px)/1.6 var(--head);
+    font: 500 clamp(17px, 2.2vw, 25px)/1.5 var(--head);
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 22px rgba(255, 239, 147, 0.2);
 }
 
 .hero-content > p:not(.eyebrow) {
