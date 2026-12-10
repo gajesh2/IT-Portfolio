@@ -1279,20 +1279,28 @@ box-shadow:
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    color: var(--muted);
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 239, 147, 0.16);
+    color: rgba(255, 255, 255, 0.55);
     font: 10px var(--mono);
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
+}
+
+.footer-copy {
+    color: rgba(255, 255, 255, 0.55);
 }
 
 .footer a {
     color: var(--gold);
-    transition: color .3s ease;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: color .3s ease, text-shadow .3s ease;
 }
 
 .footer a:hover {
     color: var(--red-light);
+    text-shadow: 0 0 14px rgba(220, 2, 8, 0.45);
 }
-
 /* SCROLL REVEAL */
 
 .reveal {
