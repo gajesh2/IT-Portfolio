@@ -1289,6 +1289,28 @@ box-shadow:
     font-size: 11px;
     letter-spacing: 2px;
 }
+.contact-signature {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 850px;
+    margin: 75px auto 0;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 239, 147, 0.18);
+}
+
+.contact-signature span:first-child {
+    color: rgba(255, 239, 147, 0.65);
+    font: 10px var(--mono);
+    letter-spacing: 3px;
+}
+
+.contact-signature span:last-child {
+    color: var(--gold-soft);
+    font: 700 28px var(--head);
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(255, 239, 147, 0.2);
+}
 
 /* FOOTER */
 
