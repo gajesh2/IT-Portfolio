@@ -1290,22 +1290,28 @@ box-shadow:
     letter-spacing: 2px;
 }
 .contact-signature {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    justify-content: space-between;
+    width: 100%;
     max-width: 850px;
+    box-sizing: border-box;
     margin: 75px auto 0;
     padding-top: 22px;
     border-top: 1px solid rgba(255, 239, 147, 0.18);
 }
 
 .contact-signature span:first-child {
+    justify-self: start;
+    text-align: left;
     color: rgba(255, 239, 147, 0.65);
     font: 10px var(--mono);
     letter-spacing: 3px;
 }
 
 .contact-signature span:last-child {
+    justify-self: end;
+    text-align: right;
     color: var(--gold-soft);
     font: 700 28px var(--head);
     letter-spacing: 2px;
