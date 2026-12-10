@@ -1380,7 +1380,16 @@ box-shadow:
     .topbar {
         padding: 0 25px;
     }
+.about-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 30px 24px;
+}
 
+.about-copy p {
+    font-size: 14px;
+    line-height: 1.8;
+}
     .topbar nav {
         gap: 16px;
     }
