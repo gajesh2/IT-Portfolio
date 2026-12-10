@@ -551,6 +551,10 @@ h1, h2, h3, h4, p {
     aspect-ratio: 2 / 3;
     margin-inline: auto;
     overflow: hidden;
+   background: #100001;
+box-shadow:
+    0 0 35px rgba(220, 2, 8, 0.22),
+    0 25px 80px rgba(0, 0, 0, 0.65);
 }
 
 .hero-photo-inner {
@@ -564,6 +568,7 @@ h1, h2, h3, h4, p {
     height: 100%;
     object-fit: cover;
     object-position: center 15%;
+   filter: contrast(1.06) saturate(0.92);
 }
 
 .hero-photo-caption,
