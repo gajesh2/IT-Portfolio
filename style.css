@@ -548,7 +548,7 @@ h1, h2, h3, h4, p {
     position: relative;
     width: 100%;
     max-width: 340px;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 2 / 3;
     margin-inline: auto;
     overflow: hidden;
 }
