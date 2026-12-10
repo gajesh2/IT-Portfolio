@@ -1536,11 +1536,15 @@ box-shadow:
         padding-bottom: 75px;
     }
 
-    .experience-card summary {
-        flex-wrap: wrap;
-        padding: 22px;
-    }
-
+   .experience-card summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px 32px;
+    cursor: pointer;
+    list-style: none;
+}
     .experience-date {
         white-space: normal;
     }
